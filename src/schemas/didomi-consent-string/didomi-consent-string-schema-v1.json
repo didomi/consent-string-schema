@@ -22,7 +22,7 @@
           ],
           "disabled": []
         },
-        "purposes": {
+        "purposes_optin": {
           "enabled": [
             1,
             2,
@@ -35,7 +35,7 @@
             4
           ]
         },
-        "vendors_li": {
+        "vendors_optout": {
           "enabled": [
             128,
             129,
@@ -45,7 +45,7 @@
           ],
           "disabled": []
         },
-        "purposes_li": {
+        "purposes_optout": {
           "enabled": [
             1,
             2,

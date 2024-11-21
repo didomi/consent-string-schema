@@ -13,7 +13,7 @@
         "updated": "2023-04-12T18:10:00.000Z",
         "regulation_id": 10,
         "sync": "2023-05-24T18:10:00.000Z",
-        "vendors": {
+        "vendors_optin": {
           "enabled": [
             128,
             129,
@@ -23,7 +23,7 @@
           ],
           "disabled": []
         },
-        "purposes": {
+        "purposes_optin": {
           "enabled": [
             1,
             2,
@@ -36,7 +36,7 @@
             4
           ]
         },
-        "vendors_li": {
+        "vendors_optout": {
           "enabled": [
             128,
             129,
@@ -46,7 +46,7 @@
           ],
           "disabled": []
         },
-        "purposes_li": {
+        "purposes_optout": {
           "enabled": [
             1,
             2,

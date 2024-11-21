@@ -1,18 +1,14 @@
 import { validator } from '../src/validation';
-
-import didomiConsentStringV1 from '../schemas/didomi-consent-string/didomi-consent-string-schema-v1.json';
-import didomiConsentStringV2 from '../schemas/didomi-consent-string/didomi-consent-string-schema-v2.json';
-import iabTcfConsentStringV2 from '../schemas/iab-tcf-consent-string/iab-tcf-consent-string-schema-v2.json';
-import { expect } from 'vitest';
+import { dcsV1Schema, dcsV2Schema, tcfV2Schema} from '../src/schemas';
 
 describe('schemas', () => {
   it('should validate Didomi Consent String V1', () => {
-    expect(validator(didomiConsentStringV1)).toEqual(didomiConsentStringV1);
+    expect(validator(dcsV1Schema)).toEqual(dcsV1Schema);
   });
   it('should validate Didomi Consent String V2', () => {
-    expect(validator(didomiConsentStringV2)).toEqual(didomiConsentStringV2);
+    expect(validator(dcsV2Schema)).toEqual(dcsV2Schema);
   });
   it('should validate IAB TCF Consent String V2', () => {
-    expect(validator(iabTcfConsentStringV2)).toEqual(iabTcfConsentStringV2);
+    expect(validator(tcfV2Schema)).toEqual(tcfV2Schema);
   });
 });

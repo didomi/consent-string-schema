@@ -1,6 +1,6 @@
 import { validator } from './validator';
 import { SchemaTypes } from '../constants/schema-types';
-import { ConsentString } from './consent-string-schema';
+import type { ConsentString, EncodingAlgorithm, SchemaField } from './consent-string-schema';
 
 export { validator, SchemaTypes };
-export type { ConsentString };
+export type { ConsentString, EncodingAlgorithm, SchemaField };

@@ -12,17 +12,22 @@
     "./validator": {
       "types": "./src/validation/index.ts",
       "default": "./dist/validation/index.js"
+    },
+    "./schemas": {
+      "types": "./src/schemas/index.ts",
+      "default": "./dist/schemas/index.js"
     }
   },
   "devDependencies": {
+    "@eslint/json": "0.7.0",
     "@rollup/plugin-commonjs": "26.0.1",
     "@rollup/plugin-json": "6.1.0",
     "@rollup/plugin-node-resolve": "15.2.3",
     "@rollup/plugin-terser": "0.4.4",
     "@sdk/typescript-config": "*",
-    "@vitest/coverage-v8": "^2.0.5",
     "@typescript-eslint/eslint-plugin": "^5.38.1",
     "@typescript-eslint/parser": "^5.38.1",
+    "@vitest/coverage-v8": "^2.0.5",
     "rollup": "4.22.0",
     "rollup-plugin-typescript2": "0.36.0",
     "typescript": "^5.6.2",

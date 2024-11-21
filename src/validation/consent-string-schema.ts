@@ -69,4 +69,5 @@ export const consentStringSchema = consentStringFieldsSchema.or(consentStringSeg
 
 export type ConsentString = z.infer<typeof consentStringSchema>;
 export type Fields = z.infer<typeof fieldsSchema>;
-
+export type EncodingAlgorithm = z.infer<typeof variantsTypes>
+export type SchemaField = z.infer<typeof fieldSchema>;
