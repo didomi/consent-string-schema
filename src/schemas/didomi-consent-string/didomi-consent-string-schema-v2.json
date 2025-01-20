@@ -6,8 +6,6 @@
       "description": "Didomi Consent String V2",
       "encoded": "CGHWv4UYba5-dZnABdKu__D6iWHsD6iWHsAAKn2J57YEACKUqIAEUpVAAAIixwAACIsY",
       "decoded": {
-        "consent_string_type": "didomi_consent_string",
-        "specification_version": 2,
         "user_id": "1875afe1-461b-6b9f-9d66-700174abbffc",
         "created": "2023-04-12T18:10:00.000Z",
         "updated": "2023-04-12T18:10:00.000Z",
@@ -108,7 +106,7 @@
     {
       "type": "enabled_disabled_ids",
       "description": "User Status for purposes opt-in",
-      "key": "purposes",
+      "key": "purposes_optin",
       "variants": [
         "bit_field_2_bits",
         "ranges_u16",
@@ -118,7 +116,7 @@
     {
       "type": "enabled_disabled_ids",
       "description": "User Status for purposes opt-out",
-      "key": "purposes_li",
+      "key": "purposes_optout",
       "variants": [
         "bit_field_2_bits",
         "ranges_u16",
@@ -128,7 +126,7 @@
     {
       "type": "enabled_disabled_ids",
       "description": "User Status for vendors opt-in",
-      "key": "vendors",
+      "key": "vendors_optin",
       "variants": [
         "bit_field_2_bits",
         "ranges_u16",
@@ -138,7 +136,8 @@
     {
       "type": "enabled_disabled_ids",
       "description": "User Status for vendors opt-out",
-      "key": "vendors_li",
+      "key": "vendors_optout",
+
       "variants": [
         "bit_field_2_bits",
         "ranges_u16",

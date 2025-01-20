@@ -44,15 +44,9 @@ export const consentStringBaseSchema = headerSchema.merge(z.object({
   tests: z.array(z.object({
     description: z.string(),
     encoded: z.string(),
-    decoded: z.object({
-      consent_string_type: z.string(),
-      specification_version: z.number(),
-    }).merge(z.object({}).passthrough()).or(z.object({
-      consent_string_type: z.string(),
-      specification_version: z.number(),
-    }).merge(z.object({
+    decoded: z.object({}).passthrough().or(z.object({
       segments: z.object({}).passthrough()
-    }).passthrough())),
+    }).passthrough()),
   })).nonempty(),
   types: typesSchema,
 }));
