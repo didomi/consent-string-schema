@@ -1,34 +1,38 @@
-import typescript from 'rollup-plugin-typescript2';
+import typescript from '@rollup/plugin-typescript';
 import resolve from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
 import json from '@rollup/plugin-json';
 import terser from '@rollup/plugin-terser';
 
-export default {
+const createConfig = (format, dir) => ({
   input: 'src/index.ts',
-  output: [
-    {
-      dir: 'dist/cjs',
-      format: 'cjs',
-      sourcemap: true,
-      preserveModules: true,
-      exports: 'named',
-    },
-    {
-      dir: 'dist/esm',
-      format: 'esm',
-      sourcemap: true,
-      preserveModules: true,
-    },
-  ],
+  output: {
+    dir,
+    format,
+    preserveModules: true,
+    preserveModulesRoot: 'src',
+    exports: format === 'cjs' ? 'named' : undefined,
+  },
   plugins: [
-    resolve(),
-    commonjs(),
+    resolve({
+      preferBuiltins: true,
+    }),
+    commonjs({
+      include: 'node_modules/**',
+    }),
     json(),
     typescript({
       tsconfig: './tsconfig.json',
-      useTsconfigDeclarationDir: true,
+      declaration: true,
+      declarationDir: dir,
+      rootDir: './src',
+      outDir: dir,
     }),
     terser(),
   ],
-};
+});
+
+export default [
+  createConfig('cjs', 'dist/cjs'),
+  createConfig('esm', 'dist/esm'),
+];

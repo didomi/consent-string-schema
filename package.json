@@ -2,20 +2,21 @@
   "name": "@didomi/consent-string-schema",
   "type": "module",
   "scripts": {
-    "dev": "tsc --watch",
-    "build:ts": "tsc",
+    "dev": "rollup -c -w",
     "build": "rollup -c",
     "check-types": "tsc --noEmit",
     "test": "vitest run --coverage"
   },
   "exports": {
     "./validator": {
-      "types": "./src/validation/index.ts",
-      "default": "./dist/validation/index.js"
+      "types": "./dist/types/validation/index.d.ts",
+      "import": "./dist/esm/validation/index.js",
+      "require": "./dist/cjs/validation/index.js"
     },
     "./schemas": {
-      "types": "./src/schemas/index.ts",
-      "default": "./dist/schemas/index.js"
+      "types": "./dist/types/schemas/index.d.ts",
+      "import": "./dist/esm/schemas/index.js",
+      "require": "./dist/cjs/schemas/index.js"
     }
   },
   "devDependencies": {
@@ -24,12 +25,12 @@
     "@rollup/plugin-json": "6.1.0",
     "@rollup/plugin-node-resolve": "15.2.3",
     "@rollup/plugin-terser": "0.4.4",
+    "@rollup/plugin-typescript": "12.1.2",
     "@sdk/typescript-config": "*",
     "@typescript-eslint/eslint-plugin": "^5.38.1",
     "@typescript-eslint/parser": "^5.38.1",
     "@vitest/coverage-v8": "^2.0.5",
     "rollup": "4.22.0",
-    "rollup-plugin-typescript2": "0.36.0",
     "typescript": "^5.6.2",
     "vitest": "^2.0.5"
   },
