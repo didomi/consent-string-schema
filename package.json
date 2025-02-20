@@ -1,11 +1,26 @@
 {
   "name": "@didomi/consent-string-schema",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "rollup -c -w",
+    "dev": "tsc --watch",
+    "build:ts": "tsc",
     "build": "rollup -c",
     "check-types": "tsc --noEmit",
-    "test": "vitest run --coverage"
+    "test": "vitest run --coverage",
+    "test:watch": "vitest watch",
+    "publish:review": "bash publish-review.sh",
+    "publish": "npm run semantic-release",
+    "semantic-release": "semantic-release"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "cache": "~/.npm",
+    "access": "public",
+    "@didomi:registry": "https://gitlab.com/api/v4/projects/4842110/packages/npm/",
+    "registry": "https://gitlab.com/api/v4/packages/npm/"
   },
   "exports": {
     "./validator": {
@@ -20,17 +35,20 @@
     }
   },
   "devDependencies": {
-    "@eslint/json": "0.7.0",
     "@rollup/plugin-commonjs": "26.0.1",
     "@rollup/plugin-json": "6.1.0",
     "@rollup/plugin-node-resolve": "15.2.3",
     "@rollup/plugin-terser": "0.4.4",
-    "@rollup/plugin-typescript": "12.1.2",
+    "@rollup/plugin-typescript": "^11.1.6",
     "@sdk/typescript-config": "*",
-    "@typescript-eslint/eslint-plugin": "^5.38.1",
-    "@typescript-eslint/parser": "^5.38.1",
+    "@semantic-release/changelog": "^6.0.1",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/gitlab": "^9.4.1",
+    "@types/dlv": "1.1.4",
     "@vitest/coverage-v8": "^2.0.5",
+    "alias-hq": "6.2.4",
     "rollup": "4.22.0",
+    "semantic-release": "^19.0.5",
     "typescript": "^5.6.2",
     "vitest": "^2.0.5"
   },
