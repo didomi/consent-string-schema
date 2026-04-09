@@ -14,10 +14,8 @@
     "dist"
   ],
   "publishConfig": {
-    "cache": "~/.npm",
     "access": "public",
-    "@didomi:registry": "https://gitlab.com/api/v4/projects/4842110/packages/npm/",
-    "registry": "https://gitlab.com/api/v4/packages/npm/"
+    "@didomi:registry": "https://registry.npmjs.org/"
   },
   "exports": {
     "./validator": {
@@ -37,10 +35,10 @@
     "@rollup/plugin-node-resolve": "15.2.3",
     "@rollup/plugin-terser": "0.4.4",
     "@rollup/plugin-typescript": "^11.1.6",
-    "@sdk/typescript-config": "*",
     "@types/dlv": "1.1.4",
     "@vitest/coverage-v8": "^2.0.5",
     "alias-hq": "6.2.4",
+    "jsdom": "^29.0.2",
     "rollup": "4.22.0",
     "typescript": "^5.6.2",
     "vitest": "^2.0.5"
